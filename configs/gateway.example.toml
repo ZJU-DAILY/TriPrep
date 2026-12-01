@@ -1,0 +1,45 @@
+# Local LLM gateway configuration template.
+# Copy this file to configs/gateway.toml and fill in your API key(s).
+# Never commit configs/gateway.toml with real credentials.
+
+[listen]
+host = "127.0.0.1"
+port = 8765
+max_concurrent_requests = 30
+
+# Built-in providers: openai, openrouter, anthropic, deepseek, bailian, ollama.
+# You may also define any custom OpenAI-compatible upstream by specifying base_url.
+
+[upstreams.openai]
+protocol = "responses"
+api_key = "YOUR_OPENAI_API_KEY"
+timeout_seconds = 600
+models = [
+  "gpt-6.1-sol",
+  "gpt-6.1-terra",
+]
+
+[upstreams.openrouter]
+protocol = "chat_completions"
+api_key = "YOUR_OPENROUTER_API_KEY"
+timeout_seconds = 600
+models = [
+  "google/gemini-3.8-flash",
+]
+[upstreams.openrouter.aliases]
+"gemini-3.8-flash" = "google/gemini-3.8-flash"
+
+# Optional: Alibaba Cloud Model Studio (Bailian) for open-source Qwen backbones.
+# [upstreams.bailian]
+# protocol = "responses"
+# api_key = "YOUR_BAILIAN_API_KEY"
+# timeout_seconds = 600
+# models = ["qwen3.8-flash"]
+
+# Optional: any custom OpenAI-compatible server (e.g., vLLM, SGLang, proxy).
+# [upstreams.custom]
+# base_url = "https://your-endpoint.example.com/v1"
+# protocol = "chat_completions"
+# api_key = "YOUR_CUSTOM_API_KEY"
+# timeout_seconds = 600
+# models = ["your-model-name"]

@@ -1,0 +1,1 @@
+`finish()` ends the round only when the saved `pipeline.py` implements the instruction; its tests then run on it. It is rejected while `pipeline.py` does not exist. Recheck the task knowledge and the saved pipeline at the start of every round. Do not replace that tool call with a prose status update.

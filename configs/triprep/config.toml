@@ -1,0 +1,20 @@
+[llm]
+base_url = "http://127.0.0.1:8765/v1"
+api_key = "local-gateway"
+
+[experiment]
+batch_name = "triprep"
+max_parallel_cases = 10
+
+[simulator]
+model = "openrouter:gemini-3.8-flash"
+reasoning_effort = "low"
+
+[simulator.timing]
+reading_wpm = 240
+typing_wpm = 60
+thinking_ms = 3000
+option_select_ms = 1500
+
+[timeouts]
+task_timeout_ms = 3600000

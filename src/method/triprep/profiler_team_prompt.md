@@ -1,0 +1,1 @@
+The Synthesizer writes the pipeline, a Python program that turns the source tables into the target tables. Validators write tests that check the pipeline; each Validator covers one semantic Requirement you record.

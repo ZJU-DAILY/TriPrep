@@ -1,0 +1,52 @@
+[model]
+name = "openai:gpt-6.1-sol"
+reasoning_effort = "low"
+# Optional OpenAI Responses API fields; remove for chat_completions,
+# anthropic_messages, or non-OpenAI responses upstreams (e.g., bailian).
+reasoning_context = "all_turns"
+prompt_cache_key = "triprep"
+context_limit_tokens = 200000
+tokenizer = "reported_usage"
+# Optional output token cap; raise or omit for long-reasoning models (e.g., qwen3.8-flash).
+max_tokens = 5000
+
+[profiler]
+reasoning_effort = "low"
+source_preview_rows = 10
+
+[profiler_subagent]
+reasoning_effort = "low"
+max_steps = 60
+max_parallel = 4
+
+[synthesizer]
+reasoning_effort = "low"
+
+[validator]
+reasoning_effort = "low"
+max_steps = 40
+max_parallel = 20
+
+[tools]
+source_timeout_ms = 3600000
+test_timeout_ms = 3600000
+pipeline_timeout_ms = 3600000
+max_result_chars = 20000
+
+[llm_retry]
+max_attempts = 5
+initial_backoff_ms = 3000
+
+[scheduler]
+# Physical execution layer (LOPL) settings.
+enabled = true
+concurrency = true
+prediction = true
+llm_workers = 20
+execution_workers = 3
+max_idle_reminders = 3
+
+[ablation]
+# Logical layer (COLL) ablation switches.
+without_profiler = false
+without_validator = false
